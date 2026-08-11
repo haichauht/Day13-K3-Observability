@@ -4,7 +4,7 @@
 
 - Tên nhóm: Nhóm 1 người — Huỳnh Thị Hải Châu
 - Repository URL: https://github.com/haichauht/Day13-K3-Observability
-- Commit SHA cuối: **CẬP NHẬT SAU KHI COMMIT TOÀN BỘ EVIDENCE**
+- Commit SHA cuối của phần triển khai và evidence: `c48dd59e78210c0bcb65f88fa5e584afc1d6f198`
 - Thành viên và vai trò: Nhóm chỉ có 1 thành viên là Huỳnh Thị Hải Châu, phụ trách toàn bộ Logging & PII, tracing, prompt versioning, dashboard/SLO/alerts, incident investigation và report.
 
 ## 2. Kết quả kỹ thuật
@@ -53,4 +53,4 @@ Nhóm có một thành viên; toàn bộ phần triển khai và evidence dướ
 
 | Thành viên | Phần việc | Commit/PR | Điều đã học |
 |---|---|---|---|
-| Huỳnh Thị Hải Châu | Structured JSON logging, correlation ID, PII redaction; named trace spans; runtime dashboard; SLO/alerts/runbook; challenge automation và report | `64acce5` cho logging/PII; **bổ sung final SHA sau khi commit thay đổi hiện tại** | Liên kết symptom từ metrics với span cụ thể và log cùng correlation ID; quản lý prompt bằng version/label và rollback có kiểm chứng. |
+| Huỳnh Thị Hải Châu | Structured JSON logging, correlation ID, PII redaction; named trace spans; runtime dashboard; SLO/alerts/runbook; challenge automation và report | `64acce5` cho logging/PII ban đầu; `c48dd59e78210c0bcb65f88fa5e584afc1d6f198` cho phần triển khai và evidence hoàn chỉnh | Liên kết symptom từ metrics với span cụ thể và log cùng correlation ID; quản lý prompt bằng version/label và rollback có kiểm chứng. |
