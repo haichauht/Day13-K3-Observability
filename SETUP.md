@@ -88,7 +88,14 @@ python scripts/validate_dashboard.py
 python -m pytest -q
 ```
 
-API mặc định chạy tại `http://127.0.0.1:8000`; health check ở `/health`, metrics ở `/metrics`.
+API mặc định chạy tại `http://127.0.0.1:8000`; health check ở `/health`, metrics ở `/metrics` và dashboard 6 panel ở `/dashboard`.
+
+Nếu cổng 8000 đang được ứng dụng khác sử dụng, chạy API trên cổng khác và đặt cùng base URL cho các script:
+
+```powershell
+$env:DAY13_BASE_URL="http://127.0.0.1:8013"
+uvicorn app.main:app --reload --env-file .env --port 8013
+```
 
 ## Lỗi thường gặp
 

@@ -1,0 +1,10 @@
+Day 13 dashboard contract verification
+
+Command: python scripts/validate_dashboard.py
+Result: HỢP LỆ: 6/6 panel có trong dashboard contract.
+
+Runtime dashboard: GET /dashboard
+Source: data/logs.jsonl
+Time range: 60 minutes
+Auto refresh: 30 seconds
+Panels: latency, traffic, errors, cost, tokens, quality

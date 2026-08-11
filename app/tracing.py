@@ -32,6 +32,9 @@ def get_langfuse_client():
 
 
 def tracing_enabled() -> bool:
-    return LANGFUSE_SDK_AVAILABLE and bool(
-        os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY")
+    explicit_flag = os.getenv("LANGFUSE_TRACING_ENABLED", "true").strip().lower()
+    return (
+        explicit_flag not in {"0", "false", "no", "off"}
+        and LANGFUSE_SDK_AVAILABLE
+        and bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
     )

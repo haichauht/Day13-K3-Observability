@@ -1,0 +1,22 @@
+Langfuse traces returned: 20
+Timestamp | Trace ID | Session ID | Correlation ID | Prompt | Label | Version | Source
+2026-08-11T05:05:37.770000+00:00 | e54db6600de87f893f43670ad62342a3 | k3-challenge-s04 | req-98164f72 | day13-chat | production | 2 | langfuse
+2026-08-11T05:05:35.088000+00:00 | 9fdb7948d0f0c0ae8d44f6df85b2557c | k3-challenge-s02 | req-37956b0f | day13-chat | production | 2 | langfuse
+2026-08-11T05:05:32.416000+00:00 | 0c22d83c67752c605c62db2b1d0d52f5 | k3-challenge-s05 | req-70663cc1 | day13-chat | production | 2 | langfuse
+2026-08-11T05:05:29.757000+00:00 | 873856d604562c5b70e2152ef04ba6ca | k3-challenge-s03 | req-72cfd5c3 | day13-chat | production | 2 | langfuse
+2026-08-11T05:05:25.895000+00:00 | 5d8f2f0f8f67da6c8cb7cf31467d2bb9 | k3-challenge-s01 | req-d1d6dd31 | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:46.416000+00:00 | 345ea00923909472caff2611f5696273 | k3-challenge-s02 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:43.757000+00:00 | fff9e86aa146373cb2d49f646220e97b | k3-challenge-s04 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:41.100000+00:00 | f1a99caa2950b34dc6fd03a9c55f495b | k3-challenge-s03 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:38.442000+00:00 | e3e6ad59da938e7ba6b4e52d4b22e669 | k3-challenge-s05 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:35.677000+00:00 | 0a317cb7721a3018b16fa224de3bb899 | k3-challenge-s01 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:34.356000+00:00 | 16193eda1b59b1088722e173c5027e11 | s10 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:34.199000+00:00 | 2cb46c9ba301c558f86ac472e75e3a7d | s09 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:34.044000+00:00 | 6ef2607068f6a283ebb90b4fa0dd0a98 | s07 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:33.892000+00:00 | 74d5c3e3d1222848f099edd0c2cc6155 | s08 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:33.734000+00:00 | c46ae330c55a4c4224885d68edb211ca | s06 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:33.561000+00:00 | aa267d04fce03e45a0121318212a9931 | s01 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:33.401000+00:00 | 221cb5b9ed36357954b1be0b2406b126 | s04 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:33.237000+00:00 | cce77cff71ec87ea51eadfba2b1e28ef | s05 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:33.074000+00:00 | 0e91da57ad52bd5cc222d87947f3141a | s03 | - | day13-chat | production | 2 | langfuse
+2026-08-11T04:59:31.907000+00:00 | 76268adb7275c2d0ebd32fdaa4edd735 | s02 | - | day13-chat | production | 2 | langfuse

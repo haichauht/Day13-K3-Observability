@@ -1,0 +1,25 @@
+Day 13 official challenge evidence
+Challenge ID: day13-k3-observability-v1
+Incident: rag_slow
+Affected feature: refund
+Latency threshold: 2000 ms
+Completed requests: 5/5
+Response latency P50/P95/P99: 2664/3624/3809 ms
+
+Session | Correlation ID | RAG latency | Response latency | Log evidence
+k3-challenge-s01 | req-d1d6dd31 | 2501 ms | 3855 ms | data/logs.jsonl:104
+k3-challenge-s02 | req-37956b0f | 2501 ms | 2657 ms | data/logs.jsonl:113
+k3-challenge-s03 | req-72cfd5c3 | 2501 ms | 2653 ms | data/logs.jsonl:107
+k3-challenge-s04 | req-98164f72 | 2508 ms | 2701 ms | data/logs.jsonl:116
+k3-challenge-s05 | req-70663cc1 | 2500 ms | 2664 ms | data/logs.jsonl:110
+
+Verifiable log pair for k3-challenge-s01 / req-d1d6dd31:
+{"service":"rag","tool_name":"mock_vector_store","latency_ms":2501,"payload":{"doc_count":1},"event":"rag_retrieval_completed","model":"claude-sonnet-4-5","env":"dev","feature":"refund","correlation_id":"req-d1d6dd31","session_id":"k3-challenge-s01","level":"info","ts":"2026-08-11T05:05:28.397329Z"}
+{"service":"api","latency_ms":3855,"tokens_in":41,"tokens_out":164,"cost_usd":0.002583,"quality_score":0.9,"event":"response_sent","model":"claude-sonnet-4-5","env":"dev","feature":"refund","correlation_id":"req-d1d6dd31","session_id":"k3-challenge-s01","level":"info","ts":"2026-08-11T05:05:29.752502Z"}
+
+Metric symptom: response latency P95 exceeded the official threshold.
+Log proof: 5/5 linked requests recorded rag_retrieval_completed above 2000 ms.
+Trace lookup: filter Langfuse by the session ID or correlation ID in the table above.
+Root cause: the retrieval span is slow; LLM generation is downstream of the delayed RAG call.
+Fix action: restore/replace the slow retrieval dependency and enforce a retrieval timeout with fallback.
+Preventive measure: alert on retrieval latency, cache stable documents, and test dependency latency budgets.

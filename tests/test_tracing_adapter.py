@@ -23,6 +23,18 @@ class TracingAdapterTests(unittest.TestCase):
         with patch.dict(os.environ, {"LANGFUSE_PUBLIC_KEY": "pk-only"}, clear=True):
             self.assertFalse(tracing.tracing_enabled())
 
+    def test_tracing_can_be_explicitly_disabled_for_tests(self) -> None:
+        with patch.dict(
+            os.environ,
+            {
+                "LANGFUSE_PUBLIC_KEY": "test-public-key",
+                "LANGFUSE_SECRET_KEY": "test-secret-key",
+                "LANGFUSE_TRACING_ENABLED": "false",
+            },
+            clear=True,
+        ):
+            self.assertFalse(tracing.tracing_enabled())
+
 
 if __name__ == "__main__":
     unittest.main()

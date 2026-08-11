@@ -1,19 +1,28 @@
 alerts:
-  - name: TODO_alert_1
-    severity: TODO
-    condition: TODO
+  - name: User-facing latency SLO breach
+    severity: high
+    sli: latency_p95_ms
+    condition: 'p95(latency_ms{event="response_sent"}, 5m) > 3000'
+    duration: 5m
     type: symptom-based
-    owner: TODO
+    user_impact: Người dùng phải chờ quá lâu để nhận câu trả lời.
+    owner: AI Platform on-call
     runbook: docs/alerts.md#alert-1
-  - name: TODO_alert_2
-    severity: TODO
-    condition: TODO
+  - name: Elevated chat error rate
+    severity: critical
+    sli: error_rate_pct
+    condition: 'count(event="request_failed", 5m) / count(event="request_received", 5m) * 100 > 2'
+    duration: 5m
     type: symptom-based
-    owner: TODO
+    user_impact: Nhiều người dùng không nhận được câu trả lời từ API chat.
+    owner: AI Platform on-call
     runbook: docs/alerts.md#alert-2
-  - name: TODO_alert_3
-    severity: TODO
-    condition: TODO
+  - name: Answer quality degradation
+    severity: medium
+    sli: quality_score_avg
+    condition: 'avg(quality_score{event="response_sent"}, 15m) < 0.75'
+    duration: 15m
     type: symptom-based
-    owner: TODO
+    user_impact: Câu trả lời có khả năng thiếu context hoặc không đáp ứng câu hỏi.
+    owner: AI Quality on-call
     runbook: docs/alerts.md#alert-3

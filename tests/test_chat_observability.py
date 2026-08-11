@@ -64,6 +64,7 @@ def test_chat_propagates_request_id_and_enriches_redacted_logs(
 
     events = [json.loads(line) for line in raw_logs.splitlines()]
     api_events = [event for event in events if event.get("service") == "api"]
+    rag_event = next(event for event in events if event.get("event") == "rag_retrieval_completed")
     assert api_events
     for event in api_events:
         assert event["correlation_id"] == request_id
@@ -72,6 +73,11 @@ def test_chat_propagates_request_id_and_enriches_redacted_logs(
         assert event["feature"] == "qa"
         assert event["model"] == "claude-sonnet-4-5"
         assert event["env"] == "dev"
+
+    assert rag_event["correlation_id"] == request_id
+    assert rag_event["tool_name"] == "mock_vector_store"
+    assert rag_event["latency_ms"] >= 0
+    assert rag_event["payload"]["doc_count"] >= 1
 
 
 def test_middleware_replaces_invalid_request_ids_and_generates_unique_ids() -> None:
