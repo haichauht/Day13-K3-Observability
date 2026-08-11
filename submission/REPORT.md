@@ -9,15 +9,16 @@
 
 ## 2. Kết quả kỹ thuật
 
-- Điểm `validate_logs.py`:
-- Tổng số traces:
-- Số PII leak còn lại:
+- Baseline `validate_logs.py`: 30/100 trước khi triển khai correlation ID và enrichment.
+- Điểm `validate_logs.py`: 100/100 (`evidence/validate-logs-final.txt`).
+- Tổng số traces: Chưa thực hiện; cần cấu hình Langfuse ở checkpoint tiếp theo.
+- Số PII leak còn lại: 0 trong bộ 10 sample requests.
 - Link/đường dẫn dashboard:
 
 ## 3. Logging và tracing
 
-- Evidence correlation ID:
-- Evidence PII redaction:
+- Evidence correlation ID: `evidence/logging-redaction-samples.jsonl`.
+- Evidence PII redaction: `evidence/logging-redaction-samples.jsonl` và `evidence/validate-logs-final.txt`.
 - Evidence trace waterfall:
 - Giải thích một span đáng chú ý:
 
